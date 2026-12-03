@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Персональный список задач с сохранением в браузере">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Список задач</h1>
+      <p>Записывайте дела и отмечайте выполненное.</p>
+    </header>
+    <section class="panel" aria-label="Управление задачами">
+      <form id="task-form">
+        <label for="task-title">Новая задача</label>
+        <div class="form-row">
+          <input id="task-title" required maxlength="200" placeholder="Например, отправить резюме" autocomplete="off">
+          <button type="submit">Добавить</button>
+        </div>
+      </form>
+      <p id="storage-warning" role="alert" hidden>Хранилище браузера недоступно. Изменения могут исчезнуть после перезагрузки.</p>
+      <div class="list-heading">
+        <h2>Мои задачи</h2>
+        <span id="progress" aria-live="polite"></span>
+      </div>
+      <p id="empty">Список пока пуст. Добавьте первую задачу выше.</p>
+      <ul id="tasks"></ul>
+    </section>
+  </main>
+  <template id="task-template">
+    <li>
+      <label class="task-label"><input type="checkbox"><span></span></label>
+      <button class="delete" type="button">Удалить</button>
+    </li>
+  </template>
+</body>
+</html>
